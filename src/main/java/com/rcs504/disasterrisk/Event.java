@@ -12,7 +12,10 @@ public class Event {
     private final boolean current;
     private final String dateModified;
 
-    public Event(long eventId, int episodeId, String eventType, String alertLevel, String name, String country, double latitude, double longitude, boolean current, String dateModified) {
+    public Event(long eventId, int episodeId, String eventType,
+                 String alertLevel, String name, String country,
+                 double latitude, double longitude, boolean current,
+                 String dateModified) {
         this.eventId = eventId;
         this.episodeId = episodeId;
         this.eventType = eventType;
