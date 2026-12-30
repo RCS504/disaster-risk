@@ -10,16 +10,16 @@ public class DisasterRiskApplication {
 
     public static void main(String[] args) throws Exception {
         SpringApplication.run(DisasterRiskApplication.class, args);
-        String feed=GdacsClient.fetchFeed();
-        List<Event> events=GdacsParser.parse(feed);
+        String feed = GdacsClient.fetchFeed();
+        List<Event> events = GdacsParser.parse(feed);
         System.out.println(events.size());
-        int count=0;
-        for (Event event:events) {
+        int count = 0;
+        for (Event event : events) {
             System.out.println(event);
-            if(event.isCurrent()){
+            if (event.isCurrent()) {
                 count++;
             }
         }
-        System.out.println("Current events: " +count);
+        System.out.println("Current events: " + count);
     }
 }
