@@ -10,16 +10,18 @@ public class DisasterRiskApplication {
 
     public static void main(String[] args) throws Exception {
         SpringApplication.run(DisasterRiskApplication.class, args);
+
         String feed = GdacsClient.fetchFeed();
         List<Event> events = GdacsParser.parse(feed);
-        System.out.println(events.size());
-        int count = 0;
+        Centre centre = new Centre("Sample Centre - Manila", 14.5995, 120.9842);
+
+
         for (Event event : events) {
-            System.out.println(event);
-            if (event.isCurrent()) {
-                count++;
-            }
+            double distance = GeoUtils.distanceKm(event.getLatitude(), event.getLongitude(),
+                    centre.getLatitude(), centre.getLongitude());
+            System.out.println(event.getName() + " is " +
+                    Math.round(distance) + " km from " + centre.getName());
         }
-        System.out.println("Current events: " + count);
+        System.out.println("Total events " + events.size());
     }
 }
